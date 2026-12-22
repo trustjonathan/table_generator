@@ -1,0 +1,4 @@
+const h=(tag,a={},...kids)=>{const e=document.createElement(tag);for(const k in a){if(k.startsWith('on'))e[k]=a[k];else if(k==='class')e.className=a[k];else if(a[k]!==false&&a[k]!=null)e.setAttribute(k,a[k]===true?'':a[k])}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e};
+const btn=(t,fn,cls,off)=>h('button',{onclick:fn,class:cls||'',disabled:off||false},t);
+async function api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:method==='GET'?{}:{'Content-Type':'application/json'},body:method==='GET'?undefined:JSON.stringify(body||{})});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'Request failed');e.status=r.status;throw e}return j}
+const theme=t=>document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;
